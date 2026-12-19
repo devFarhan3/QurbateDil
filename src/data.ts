@@ -1,7 +1,7 @@
 export const ASSETS = {
   lockupColor: '/assets/aistudio/lockup-color_41e90d36.png',
-  markColor: '/assets/aistudio/mark-color_adaff1d7.png',
-  wordColor: '/assets/aistudio/word-color_1ab4b532.png',
+  markColor: '/assets/mark-color.png',
+  wordColor: '/assets/word-color.png',
   markIvory: '/assets/aistudio/mark-ivory_2e46ff62.png',
   familyPhoto: '/assets/aistudio/family-photo_41da21a3.png',
 } as const;

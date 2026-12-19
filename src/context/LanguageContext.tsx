@@ -22,6 +22,11 @@ function getInitialLang(): Lang {
   return 'en';
 }
 
+function setMetaContent(selector: string, content: string) {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el) el.setAttribute('content', content);
+}
+
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -32,13 +37,36 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    document.title = t.metaTitle;
+
+    const fullTitle =
+      lang === 'ur'
+        ? 'قربتِ دل – پاکستان کا پریمیئم میچ میکنگ پلیٹ فارم'
+        : 'Qurbat-e-Dil – Premium Pakistani Matchmaking Platform';
+    const metaDesc =
+      lang === 'ur'
+        ? 'قربتِ دل پاکستان میں افراد اور خاندانوں کو رازداری، اعتماد اور تصدیق شدہ پروفائلز کے ساتھ انگریزی اور اردو میں جوڑتا ہے۔ آج ہی اپنا پروفائل بنائیں۔'
+        : 'Qurbat-e-Dil connects individuals and families across Pakistan through privacy-first, verified matchmaking in English and Urdu. Create your profile today.';
+    const currentUrl = window.location.origin + window.location.pathname;
+
+    document.title = fullTitle;
+    setMetaContent('meta[name="description"]', metaDesc);
+    setMetaContent('meta[property="og:title"]', fullTitle);
+    setMetaContent('meta[property="og:description"]', metaDesc);
+    setMetaContent('meta[property="og:url"]', currentUrl);
+    setMetaContent('meta[property="og:locale"]', lang === 'ur' ? 'ur_PK' : 'en_PK');
+    setMetaContent('meta[property="og:locale:alternate"]', lang === 'ur' ? 'en_PK' : 'ur_PK');
+    setMetaContent('meta[name="twitter:title"]', fullTitle);
+    setMetaContent('meta[name="twitter:description"]', metaDesc);
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', currentUrl);
+
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
       // Ignore storage errors in restricted contexts
     }
-  }, [lang, dir, t.metaTitle]);
+  }, [lang, dir]);
 
   return (
     <LanguageContext.Provider value={{ lang, dir, setLang: setLangState, t }}>

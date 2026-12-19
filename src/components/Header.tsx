@@ -22,13 +22,13 @@ export function Header() {
     <header className="hdr">
       <div className="wrap hdr-in">
         <a className="brand" href="#top" aria-label={t.brandAriaLabel}>
-          <img className="brand-mark" src={ASSETS.markColor} alt="" width={59} height={46} />
+          <img className="brand-mark" src={ASSETS.markColor} alt="" width={58} height={46} />
           <img
             className="brand-word"
             src={ASSETS.wordColor}
             alt="Qurbat-e-Dil"
-            width={141}
-            height={26}
+            width={135}
+            height={32}
           />
         </a>
         <nav className="nav" aria-label={t.nav.ariaLabel}>

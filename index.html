@@ -2,20 +2,231 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Qurbat-e-Dil</title>
-    <meta name="description" content="A premium matchmaking platform for individuals and families in Pakistan, built on trust, privacy and shared values." />
-    <meta property="og:title" content="Qurbat-e-Dil" />
-    <meta property="og:description" content="A premium matchmaking platform for individuals and families in Pakistan, built on trust, privacy and shared values." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Primary SEO -->
+    <title>Qurbat-e-Dil – Premium Pakistani Matchmaking Platform</title>
+    <meta
+      name="description"
+      content="Qurbat-e-Dil connects individuals and families across Pakistan through privacy-first, verified matchmaking in English and Urdu. Create your profile today."
+    />
+    <meta
+      name="keywords"
+      content="Qurbat-e-Dil, Pakistani matchmaking, matrimonial platform Pakistan, rishta service Pakistan, family-centered matchmaking, private rishta platform, Urdu matchmaking, verified profiles Pakistan, قربتِ دل, رشتہ"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="author" content="Qurbat-e-Dil" />
+    <meta name="theme-color" content="#073B40" />
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="language" content="English, Urdu" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="https://qurbatedil.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://qurbatedil.vercel.app/" />
+    <link rel="alternate" hreflang="ur" href="https://qurbatedil.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://qurbatedil.vercel.app/" />
+
+    <!-- Favicons & App Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- OpenGraph Social Card -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Qurbat-e-Dil" />
+    <meta property="og:title" content="Qurbat-e-Dil – Premium Pakistani Matchmaking Platform" />
+    <meta
+      property="og:description"
+      content="Qurbat-e-Dil connects individuals and families across Pakistan through privacy-first, verified matchmaking in English and Urdu. Create your profile today."
+    />
+    <meta property="og:url" content="https://qurbatedil.vercel.app/" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:locale:alternate" content="ur_PK" />
+    <meta property="og:image" content="/assets/aistudio/lockup-color_41e90d36.png" />
+    <meta property="og:image:alt" content="Qurbat-e-Dil – Premium Pakistani Matchmaking Platform" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Qurbat-e-Dil – Premium Pakistani Matchmaking Platform" />
+    <meta
+      name="twitter:description"
+      content="Qurbat-e-Dil connects individuals and families across Pakistan through privacy-first, verified matchmaking in English and Urdu. Create your profile today."
+    />
+    <meta name="twitter:image" content="/assets/aistudio/lockup-color_41e90d36.png" />
+    <meta name="twitter:image:alt" content="Qurbat-e-Dil – Premium Pakistani Matchmaking Platform" />
+
+    <!-- AI / GEO Discovery -->
+    <link rel="alternate" type="text/plain" title="LLMs Overview" href="/llms.txt" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org Structured Data (SEO, AEO & GEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Qurbat-e-Dil",
+            "alternateName": "قربتِ دل",
+            "description": "A premium, privacy-first matchmaking platform for individuals and families in Pakistan, built on trust, family involvement, and shared values.",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Pakistan"
+            },
+            "knowsLanguage": ["en", "ur"],
+            "logo": "/assets/aistudio/lockup-color_41e90d36.png",
+            "creator": {
+              "@type": "Organization",
+              "name": "ALGOSOLTECH",
+              "url": "https://www.algosoltech.com/"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "Qurbat-e-Dil",
+            "alternateName": "قربتِ دل",
+            "inLanguage": ["en", "ur"],
+            "description": "Find meaningful connections in Pakistan with controlled profile visibility, consent-based sharing, and a dedicated Family Portal."
+          },
+          {
+            "@type": "Service",
+            "serviceType": "Family-Centered Matrimonial Matchmaking",
+            "name": "Qurbat-e-Dil Matchmaking",
+            "provider": {
+              "@type": "Organization",
+              "name": "Qurbat-e-Dil"
+            },
+            "areaServed": [
+              { "@type": "Country", "name": "Pakistan" },
+              { "@type": "City", "name": "Karachi" },
+              { "@type": "City", "name": "Lahore" },
+              { "@type": "City", "name": "Islamabad" }
+            ],
+            "availableLanguage": [
+              { "@type": "Language", "name": "English" },
+              { "@type": "Language", "name": "Urdu" }
+            ],
+            "description": "Structured matchmaking with verified profiles, compatibility recommendations, separate candidate and family responses, and consent-based privacy controls."
+          },
+          {
+            "@type": "HowTo",
+            "name": "How Qurbat-e-Dil Matchmaking Works",
+            "description": "A four-step, family-centered approach to finding a compatible life partner in Pakistan.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Create Your Profile",
+                "text": "Share your personal, educational and family information."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Define Your Preferences",
+                "text": "Tell us what matters most in your future partner."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Discover Meaningful Matches",
+                "text": "Explore recommendations based on your preferences and compatibility criteria."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Connect with Confidence",
+                "text": "Manage interests, proposals and family discussions through a structured process."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does Qurbat-e-Dil work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You create a profile, set your preferences and receive recommendations that reflect them. Interests and proposals are then managed through a structured process that can include your family."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can parents manage multiple candidate profiles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. A family account lets parents or guardians look after more than one candidate profile, with each candidate’s responses kept separate from the family’s."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does membership work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Members choose a package (Essential, Premium or Elite) for a set period. Each package defines profile visibility, matchmaking access and proposal allowances."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are profiles verified?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Profiles are reviewed by the Qurbat-e-Dil team before they are shown to other members."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I control who sees my contact details?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Contact details stay protected, and are shared only when you give consent."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are proposals managed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Proposals are sent, reviewed and answered inside the platform. Candidates and families respond separately, and meetings can be coordinated in the same place."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use the platform in Urdu?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Qurbat-e-Dil is designed to be used in both English and Urdu, with a full right-to-left Urdu experience."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I renew my membership?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can renew from your account before your membership period ends."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
