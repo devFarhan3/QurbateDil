@@ -1,0 +1,6 @@
+{
+  "name": "Qurbat-e-Dil",
+  "description": "A premium matchmaking platform for individuals and families in Pakistan, built on trust, privacy and shared values.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
