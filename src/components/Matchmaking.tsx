@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigation } from '../context/NavigationContext';
 
 export function Matchmaking() {
   const { t } = useLanguage();
+  const { navigate } = useNavigation();
   const [sel, setSel] = useState(0);
   const profiles = t.matchmaking.profiles;
   const cur = profiles[sel] || profiles[0];
@@ -20,37 +22,30 @@ export function Matchmaking() {
       className="sect"
       style={{
         background: '#fff',
-        borderBlock: '1px solid var(--line)',
-        paddingBlock: 128,
+        paddingBlock: 104,
       }}
       aria-labelledby="mm-h"
     >
       <div className="wrap mm-grid">
         <div className="rv">
           <p className="eyebrow">{t.matchmaking.eyebrow}</p>
-          <h2 id="mm-h" className="hd h2" style={{ marginTop: 28 }}>
+          <h2 id="mm-h" className="hd h2" style={{ marginTop: 26 }}>
             {t.matchmaking.headingBefore}
             <em>{t.matchmaking.headingEm}</em>
             {t.matchmaking.headingAfter}
           </h2>
-          <p className="lead" style={{ marginTop: 28, maxWidth: 440 }}>
+          <p className="lead" style={{ marginTop: 24, maxWidth: 440 }}>
             {t.matchmaking.lead}
           </p>
-          <p
-            style={{
-              margin: '22px 0 0',
-              maxWidth: 440,
-              fontSize: 14,
-              lineHeight: 1.7,
-              color: 'var(--mute-ink)',
-              paddingInlineStart: 18,
-              borderInlineStart: '1px solid var(--copper)',
-            }}
-          >
-            {t.matchmaking.note}
-          </p>
-          <div style={{ marginTop: 44 }}>
-            <a className="btn btn-primary" href="#matchmaking">
+          <div style={{ marginTop: 40 }}>
+            <a
+              className="btn btn-primary"
+              href="#/signup"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('signup');
+              }}
+            >
               {t.matchmaking.cta}
               <svg
                 className="arr"
@@ -70,46 +65,90 @@ export function Matchmaking() {
           </div>
         </div>
 
-        <div className="app rv" role="group" aria-label={t.matchmaking.previewAriaLabel}>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              gap: 16,
-              flexWrap: 'wrap',
-            }}
-          >
-            <div>
-              <div
+        <div className="phones rv" role="group" aria-label={t.matchmaking.previewAriaLabel}>
+          <div className="phone back">
+            <div
+              className="ltr-num"
+              style={{ font: '500 24px/1.1 var(--serif)', color: 'var(--teal)' }}
+            >
+              {cur.ref}
+            </div>
+            <div
+              className="ur-inline-text"
+              style={{
+                margin: '6px 0 20px',
+                font: '600 10px/1 var(--sans)',
+                letterSpacing: '.14em',
+                textTransform: 'uppercase',
+                color: 'var(--copper-ink)',
+              }}
+            >
+              {t.matchmaking.compatibilityLabel}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              {t.matchmaking.breakdownLabels.map((label, i) => (
+                <div key={label}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      fontSize: 12.5,
+                      marginBottom: 7,
+                    }}
+                  >
+                    <span>{label}</span>
+                    <b style={{ color: 'var(--sage-ink)' }}>{getLevelLabel(cur.c[i])}</b>
+                  </div>
+                  <div className="bar">
+                    <i style={{ width: `${cur.c[i]}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div
+              style={{
+                marginTop: 22,
+                paddingTop: 14,
+                borderTop: '1px solid var(--line)',
+                fontSize: 11.5,
+                lineHeight: 1.5,
+                color: 'var(--mute-ink)',
+              }}
+            >
+              {t.matchmaking.privacyNote}
+            </div>
+          </div>
+
+          <div className="phone front">
+            <div
+              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+            >
+              <span
                 className="ur-serif"
-                style={{ font: '500 26px/1.1 var(--serif)', color: 'var(--teal)' }}
+                style={{ font: '500 24px/1.1 var(--serif)', color: 'var(--teal)' }}
               >
                 {t.matchmaking.previewTitle}
-              </div>
-              <div style={{ fontSize: 13, color: 'var(--mute-ink)', marginTop: 6 }}>
-                {t.matchmaking.previewSub}
-              </div>
+              </span>
+              <span className="pill">{t.matchmaking.samplePill}</span>
             </div>
-            <span className="pill">{t.matchmaking.samplePill}</span>
-          </div>
-          <div className="app-cols">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ margin: '6px 0 16px', fontSize: 12, color: 'var(--mute-ink)' }}>
+              {t.matchmaking.previewSub}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {profiles.map((p, i) => {
                 const selected = sel === i;
                 return (
                   <button
                     key={p.ref}
                     type="button"
-                    className="pcard"
+                    className={`pc${selected ? ' sel' : ''}`}
                     aria-pressed={selected}
                     onClick={() => setSel(i)}
-                    style={{ borderColor: selected ? '#073B40' : '#E6E0D5' }}
                   >
                     <span className="ph" aria-hidden="true">
                       <svg
-                        width="18"
-                        height="18"
+                        width="16"
+                        height="16"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -121,50 +160,30 @@ export function Matchmaking() {
                         <path d="M8 11V8a4 4 0 0 1 8 0v3" />
                       </svg>
                     </span>
-                    <span style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
-                      <span
+                    <span style={{ minWidth: 0 }}>
+                      <b
                         className="ltr-num"
                         style={{
-                          font: '700 13px/1.2 var(--sans)',
+                          display: 'block',
+                          font: '700 12px/1.2 var(--sans)',
                           letterSpacing: '.06em',
                           color: 'var(--teal)',
                         }}
                       >
                         {p.ref}
-                      </span>
-                      <span style={{ fontSize: 13, color: 'var(--ink)' }}>
+                      </b>
+                      <span style={{ display: 'block', marginTop: 4, fontSize: 12 }}>
                         <span className="ltr-iso">{p.age}</span> · {p.city}
                       </span>
-                      <span style={{ fontSize: 12.5, lineHeight: 1.4, color: 'var(--mute-ink)' }}>
+                      <span style={{ display: 'block', fontSize: 11.5, color: 'var(--mute-ink)' }}>
                         {p.edu} · {p.job}
                       </span>
                     </span>
-                    <span style={{ textAlign: 'end' }}>
-                      <span
-                        className="ltr-num"
-                        style={{
-                          display: 'block',
-                          font: '500 30px/1 var(--serif)',
-                          color: 'var(--teal)',
-                        }}
-                      >
-                        {p.match}
-                      </span>
-                      <span
-                        className="ur-inline-text"
-                        style={{
-                          display: 'block',
-                          marginTop: 4,
-                          font: '600 9.5px/1.2 var(--sans)',
-                          letterSpacing: '.1em',
-                          textTransform: 'uppercase',
-                          color: 'var(--mute-ink)',
-                        }}
-                      >
-                        {t.matchmaking.preferenceMatchLine1}
-                        <br />
-                        {t.matchmaking.preferenceMatchLine2}
-                      </span>
+                    <span
+                      className="ltr-num tabular-nums"
+                      style={{ font: '500 26px/1 var(--serif)', color: 'var(--teal)' }}
+                    >
+                      {p.match}
                     </span>
                   </button>
                 );
@@ -172,87 +191,14 @@ export function Matchmaking() {
             </div>
             <div
               style={{
-                background: '#fff',
-                border: '1px solid var(--line)',
-                padding: 22,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 18,
+                marginTop: 14,
+                fontSize: 11,
+                lineHeight: 1.5,
+                color: 'var(--mute-ink)',
+                textAlign: 'center',
               }}
             >
-              <div>
-                <div
-                  className="ur-inline-text"
-                  style={{
-                    font: '600 10.5px/1 var(--sans)',
-                    letterSpacing: '.14em',
-                    textTransform: 'uppercase',
-                    color: 'var(--copper-ink)',
-                  }}
-                >
-                  {t.matchmaking.breakdownTitle}
-                </div>
-                <div
-                  className="ltr-num"
-                  style={{
-                    marginTop: 10,
-                    font: '500 22px/1.15 var(--serif)',
-                    color: 'var(--teal)',
-                  }}
-                >
-                  {cur.ref}
-                </div>
-              </div>
-              {t.matchmaking.breakdownLabels.map((label, i) => (
-                <div key={label}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      gap: 12,
-                      fontSize: 13,
-                      marginBottom: 8,
-                    }}
-                  >
-                    <span>{label}</span>
-                    <span style={{ fontWeight: 600, color: 'var(--sage-ink)' }}>
-                      {getLevelLabel(cur.c[i])}
-                    </span>
-                  </div>
-                  <div className="bar">
-                    <i style={{ width: `${cur.c[i]}%` }} />
-                  </div>
-                </div>
-              ))}
-              <div
-                style={{
-                  display: 'flex',
-                  gap: 10,
-                  alignItems: 'flex-start',
-                  paddingTop: 16,
-                  borderTop: '1px solid var(--line)',
-                  fontSize: 12,
-                  lineHeight: 1.55,
-                  color: 'var(--mute-ink)',
-                }}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  style={{ flex: 'none', marginTop: 4, color: 'var(--sage-ink)' }}
-                >
-                  <rect x="5" y="11" width="14" height="9" rx="1.5" />
-                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                </svg>
-                {t.matchmaking.privacyNote}
-              </div>
+              {t.matchmaking.preferenceFootnote}
             </div>
           </div>
         </div>

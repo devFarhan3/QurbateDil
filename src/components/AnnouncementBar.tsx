@@ -1,13 +1,21 @@
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigation } from '../context/NavigationContext';
 
 export function AnnouncementBar() {
   const { t } = useLanguage();
+  const { scrollToSection } = useNavigation();
 
   return (
     <div className="announce">
       <div className="wrap announce-in">
         <span>{t.announcement.text}</span>
-        <a href="#how">
+        <a
+          href="#how"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection('how');
+          }}
+        >
           {t.announcement.link}
           <svg
             className="arr"

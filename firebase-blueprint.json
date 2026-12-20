@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private member or family household account profile, privacy settings, and membership tier.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["individual", "family"]
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "guardianRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["essential", "premium", "elite"]
+        },
+        "proposalsLimit": {
+          "type": "number"
+        },
+        "proposalsUsed": {
+          "type": "number"
+        },
+        "privacyVisibility": {
+          "type": "boolean"
+        },
+        "privacyContact": {
+          "type": "boolean"
+        },
+        "privacyPhotos": {
+          "type": "boolean"
+        },
+        "shortlistedRefs": {
+          "type": "array"
+        },
+        "photoRequestedRefs": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "accountType",
+        "fullName",
+        "guardianRole",
+        "city",
+        "email",
+        "phone",
+        "plan",
+        "proposalsLimit",
+        "proposalsUsed",
+        "privacyVisibility",
+        "privacyContact",
+        "privacyPhotos",
+        "shortlistedRefs",
+        "photoRequestedRefs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CandidateProfile": {
+      "title": "CandidateProfile",
+      "description": "Marriage candidate managed by an Individual or Family account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "age": {
+          "type": "number"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "education": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "profession": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "preferences": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "code",
+        "name",
+        "age",
+        "gender",
+        "city",
+        "education",
+        "profession",
+        "preferences",
+        "verified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProposalRecord": {
+      "title": "ProposalRecord",
+      "description": "Proposal tracking separate candidate and family responses plus introduction meeting schedule.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "candidateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetRef": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["incoming", "outgoing"]
+        },
+        "candidateStatus": {
+          "type": "string",
+          "enum": ["interested", "under_review", "declined"]
+        },
+        "familyStatus": {
+          "type": "string",
+          "enum": ["interested", "under_review", "declined"]
+        },
+        "meetingTime": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "meetingState": {
+          "type": "string",
+          "enum": ["none", "proposed", "confirmed"]
+        },
+        "compatibility": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "candidateId",
+        "targetRef",
+        "targetSummary",
+        "direction",
+        "candidateStatus",
+        "familyStatus",
+        "meetingTime",
+        "meetingState",
+        "compatibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConsentRequest": {
+      "title": "ConsentRequest",
+      "description": "Consent approval request for contact details or photograph disclosure.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromRef": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["contact", "photos"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "declined"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fromRef",
+        "fromCity",
+        "scope",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BureauMessage": {
+      "title": "BureauMessage",
+      "description": "Direct coordinator message inside a member Family Portal.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["member", "bureau"]
+        },
+        "proposalRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "sender",
+        "proposalRef",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private member or family account record including PII, privacy switches, and membership plan."
+    },
+    "/users/{userId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/CandidateProfile" },
+      "description": "Candidates managed under the member account."
+    },
+    "/users/{userId}/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/ProposalRecord" },
+      "description": "Active incoming and outgoing matchmaking proposals with separate candidate and family responses."
+    },
+    "/users/{userId}/consentRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ConsentRequest" },
+      "description": "Consent requests for contact or photograph disclosure."
+    },
+    "/users/{userId}/bureauMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/BureauMessage" },
+      "description": "Private communication thread between member household and Qurbat-e-Dil bureau coordinator."
+    }
+  }
+}

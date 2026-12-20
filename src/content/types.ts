@@ -1,3 +1,5 @@
+import type { PlanId } from '../context/NavigationContext';
+
 export type Lang = 'en' | 'ur';
 
 export interface ProfileContent {
@@ -11,23 +13,25 @@ export interface ProfileContent {
 }
 
 export interface PlanContent {
+  id: PlanId;
   name: string;
   tag?: string;
   tagline: string;
   currency: string;
   amount: string;
   period: string;
-  specs: Array<{ label: string; value: string }>;
   features: string[];
+  specs: Array<{ label: string; value: string }>;
   cta: string;
   recommended?: boolean;
 }
 
-export interface StoryContent {
-  quote: string;
+export interface StorySlide {
   couple: string;
   city: string;
-  journey: string;
+  quote: string;
+  image: 'tea' | 'family';
+  position: string;
 }
 
 export interface SiteContent {
@@ -43,6 +47,8 @@ export interface SiteContent {
     contact: string;
     login: string;
     register: string;
+    dashboard: string;
+    signOut: string;
     menuAriaLabel: string;
     langGroupAriaLabel: string;
   };
@@ -65,14 +71,18 @@ export interface SiteContent {
   };
   trustStrip: {
     ariaLabel: string;
-    items: Array<{ title: string; desc: string }>;
+    items: [
+      { title: string; desc: string },
+      { title: string; desc: string },
+      { title: string; desc: string },
+    ];
   };
   howItWorks: {
     eyebrow: string;
     headingBefore: string;
     headingEm: string;
     headingAfter: string;
-    steps: Array<{ num: string; title: string; desc: string }>;
+    steps: Array<{ icon: 'profile' | 'rings' | 'chat'; title: string; desc: string }>;
   };
   matchmaking: {
     eyebrow: string;
@@ -80,15 +90,13 @@ export interface SiteContent {
     headingEm: string;
     headingAfter: string;
     lead: string;
-    note: string;
     cta: string;
     previewAriaLabel: string;
     previewTitle: string;
     previewSub: string;
+    compatibilityLabel: string;
     samplePill: string;
-    preferenceMatchLine1: string;
-    preferenceMatchLine2: string;
-    breakdownTitle: string;
+    preferenceFootnote: string;
     breakdownLabels: [string, string, string, string];
     levels: {
       strong: string;
@@ -103,22 +111,17 @@ export interface SiteContent {
     portalAriaLabel: string;
     portalTitle: string;
     samplePill: string;
-    candidateA: string;
-    candidateB: string;
     proposalLabel: string;
-    candidateResponseLabel: string;
-    candidateResponseStatus: string;
-    familyResponseLabel: string;
-    familyResponseStatus: string;
-    meetingLabel: string;
-    meetingStatus: string;
-    messageBureau: string;
+    candidateLabel: string;
+    candidateStatus: string;
+    familyLabel: string;
+    familyStatus: string;
     eyebrow: string;
     headingBefore: string;
     headingEm: string;
     headingAfter: string;
     lead: string;
-    features: Array<{ num: string; title: string; desc: string }>;
+    checks: [string, string, string];
     cta: string;
   };
   privacy: {
@@ -127,17 +130,8 @@ export interface SiteContent {
     headingEm: string;
     headingAfter: string;
     lead: string;
-    features: Array<{ title: string; desc: string }>;
-    dashAriaLabel: string;
-    dashTitle: string;
-    samplePill: string;
-    switches: Array<[string, string]>;
-    consentEyebrow: string;
-    consentText: string;
-    approve: string;
-    decline: string;
-    approvedStatus: string;
-    declinedStatus: string;
+    groupAriaLabel: string;
+    options: Array<{ title: string; desc: string }>;
   };
   membership: {
     eyebrow: string;
@@ -147,6 +141,8 @@ export interface SiteContent {
     disclaimer: string;
     plans: PlanContent[];
     viewAll: string;
+    modalTitle: string;
+    closeLabel: string;
   };
   stories: {
     eyebrow: string;
@@ -154,25 +150,22 @@ export interface SiteContent {
     headingEm: string;
     headingAfter: string;
     disclaimerPill: string;
-    photoAlt: string;
-    featured: StoryContent;
-    secondary: [StoryContent, StoryContent];
+    prevLabel: string;
+    nextLabel: string;
+    slides: StorySlide[];
   };
   faq: {
     eyebrow: string;
     headingBefore: string;
     headingEm: string;
     headingAfter: string;
-    lead: string;
     contactLink: string;
     items: Array<[string, string]>;
   };
   finalCta: {
-    eyebrow: string;
     headingBefore: string;
     headingEm: string;
     headingAfter: string;
-    lead: string;
     primaryCta: string;
     secondaryCta: string;
   };
@@ -183,9 +176,9 @@ export interface SiteContent {
     accountTitle: string;
     accountLinks: {
       login: string;
-      register: string;
       individualReg: string;
       familyReg: string;
+      dashboard: string;
     };
     supportTitle: string;
     supportLinks: {
@@ -202,5 +195,159 @@ export interface SiteContent {
       linkedin: string;
       youtube: string;
     };
+  };
+  auth: {
+    backHome: string;
+    loginEyebrow: string;
+    loginTitle: string;
+    loginSubtitle: string;
+    emailLabel: string;
+    passwordLabel: string;
+    loginSubmit: string;
+    googleContinue: string;
+    demoHeading: string;
+    demoFamilyBtn: string;
+    demoIndividualBtn: string;
+    noAccount: string;
+    createOne: string;
+    signupEyebrow: string;
+    signupTitle: string;
+    signupSubtitle: string;
+    accountTypeLabel: string;
+    individualRole: string;
+    individualRoleDesc: string;
+    familyRole: string;
+    familyRoleDesc: string;
+    fullNameLabel: string;
+    guardianRoleLabel: string;
+    cityLabel: string;
+    cityOptions: Array<{ value: string; label: string }>;
+    defaultGuardianRoleFamily: string;
+    defaultGuardianRoleIndividual: string;
+    phoneLabel: string;
+    candidateNameLabel: string;
+    candidateAgeLabel: string;
+    candidateGenderLabel: string;
+    genderMale: string;
+    genderFemale: string;
+    candidateEduLabel: string;
+    candidateJobLabel: string;
+    prefNotesLabel: string;
+    selectPlanLabel: string;
+    consentLabel: string;
+    signupSubmit: string;
+    haveAccount: string;
+    signInHere: string;
+    validationErrorRequired: string;
+    validationErrorConsent: string;
+    invalidLogin: string;
+  };
+  dashboard: {
+    title: string;
+    welcomePrefix: string;
+    roleBadgeIndividual: string;
+    roleBadgeFamily: string;
+    verifiedLabel: string;
+    tabs: {
+      overview: string;
+      matches: string;
+      familyPortal: string;
+      privacy: string;
+      membership: string;
+    };
+    stats: {
+      matchesCount: string;
+      pendingProposals: string;
+      scheduledMeetings: string;
+      proposalsRemaining: string;
+    };
+    overview: {
+      recentActivity: string;
+      quickActions: string;
+      activeCandidate: string;
+      switchCandidate: string;
+      addCandidateBtn: string;
+      viewMatchesBtn: string;
+      managePrivacyBtn: string;
+      bureauNoteTitle: string;
+      bureauNoteBody: string;
+    };
+    matches: {
+      heading: string;
+      searchPlaceholder: string;
+      allCities: string;
+      sendProposal: string;
+      proposalSent: string;
+      shortlist: string;
+      shortlisted: string;
+      requestPhoto: string;
+      photoRequested: string;
+      compatibilityBreakdown: string;
+      emptyState: string;
+      resetFilters: string;
+    };
+    familyPortal: {
+      heading: string;
+      subtitle: string;
+      candidatesHeading: string;
+      addCandidateTitle: string;
+      addCandidateSave: string;
+      proposalsHeading: string;
+      candidateResponse: string;
+      familyResponse: string;
+      statuses: {
+        interested: string;
+        underReview: string;
+        declined: string;
+      };
+      meetingHeading: string;
+      meetingProposed: string;
+      meetingConfirmed: string;
+      noMeetings: string;
+      defaultMeetingSlot: string;
+      confirmMeeting: string;
+      rescheduleLabel: string;
+      bureauChatHeading: string;
+      bureauSenderName: string;
+      bureauInputPlaceholder: string;
+      sendBtn: string;
+    };
+    privacyTab: {
+      heading: string;
+      subtitle: string;
+      consentRequestsHeading: string;
+      scopeLabels: {
+        contact: string;
+        photos: string;
+      };
+      approve: string;
+      decline: string;
+      approved: string;
+      declined: string;
+      pending: string;
+    };
+    membershipTab: {
+      heading: string;
+      currentPlan: string;
+      renewalLabel: string;
+      switchPlanSuccess: string;
+      activeBadge: string;
+      selectPlan: string;
+    };
+  };
+  modals: {
+    privacyTitle: string;
+    privacyBody: string[];
+    termsTitle: string;
+    termsBody: string[];
+    supportTitle: string;
+    supportLead: string;
+    supportEmail: string;
+    supportHours: string;
+    supportFormName: string;
+    supportFormEmail: string;
+    supportFormMsg: string;
+    supportSend: string;
+    supportSuccess: string;
   };
 }

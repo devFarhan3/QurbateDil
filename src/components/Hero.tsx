@@ -1,28 +1,37 @@
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigation } from '../context/NavigationContext';
 import { ASSETS } from '../data';
 import { PhotoSlot } from './PhotoSlot';
 
 export function Hero() {
   const { t } = useLanguage();
+  const { navigate, scrollToSection } = useNavigation();
 
   return (
-    <section className="hero" aria-labelledby="hero-h">
+    <section className="hero" style={{ paddingBlock: '56px 88px' }} aria-labelledby="hero-h">
       <div className="wrap hero-grid">
         <div>
           <p className="eyebrow in1">{t.hero.eyebrow}</p>
-          <h1 id="hero-h" className="hd h1 in2" style={{ marginTop: 30 }}>
+          <h1 id="hero-h" className="hd h1 in2" style={{ marginTop: 28 }}>
             {t.hero.headingBefore}
             <em>{t.hero.headingEm}</em>
             {t.hero.headingAfter}
           </h1>
-          <p className="lead in3" style={{ marginTop: 32, maxWidth: 520 }}>
+          <p className="lead in3" style={{ marginTop: 28, maxWidth: 480 }}>
             {t.hero.lead}
           </p>
           <div
             className="in3"
-            style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 44 }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 40 }}
           >
-            <a className="btn btn-primary" href="#register">
+            <a
+              className="btn btn-primary"
+              href="#/signup"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('signup');
+              }}
+            >
               {t.hero.primaryCta}
               <svg
                 className="arr"
@@ -39,7 +48,14 @@ export function Hero() {
                 <path d="M4 12h16M14 6l6 6-6 6" />
               </svg>
             </a>
-            <a className="btn btn-ghost" href="#how">
+            <a
+              className="btn btn-ghost"
+              href="#how"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('how');
+              }}
+            >
               {t.hero.secondaryCta}
             </a>
           </div>
@@ -104,12 +120,12 @@ export function Hero() {
           <div className="arch-line" aria-hidden="true" />
           <div className="reveal-img" style={{ position: 'relative', zIndex: 1 }}>
             <PhotoSlot
-              src={ASSETS.familyPhoto}
+              src={ASSETS.familyTeaHero}
               alt={t.hero.photoAlt}
-              aspect="4 / 5.1"
+              aspect="4 / 5"
               radius="999px 999px 0 0"
-              position="84% 50%"
-              padding="24px"
+              position="50% 35%"
+              padding="0"
             />
           </div>
           <div className="arch-card in4">

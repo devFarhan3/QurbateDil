@@ -1,14 +1,16 @@
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigation } from '../context/NavigationContext';
 import { ASSETS } from '../data';
 
 export function FinalCta() {
   const { t, lang } = useLanguage();
+  const { navigate, scrollToSection } = useNavigation();
 
   return (
     <section
       id="register"
       className="cta sect"
-      style={{ paddingBlock: 136 }}
+      style={{ paddingBlock: 88 }}
       aria-labelledby="cta-h"
     >
       <img
@@ -19,62 +21,72 @@ export function FinalCta() {
           position: 'absolute',
           insetInlineEnd: -40,
           top: '50%',
-          width: 'min(620px, 56vw)',
+          width: 'min(460px, 50vw)',
           height: 'auto',
           transform: 'translateY(-50%)',
           opacity: 0.14,
           pointerEvents: 'none',
         }}
       />
-      <div className="wrap" style={{ position: 'relative' }}>
-        <div className="rv" style={{ maxWidth: 800 }}>
-          <p className="eyebrow on-dark">{t.finalCta.eyebrow}</p>
-          <h2
-            id="cta-h"
-            className="hd h1"
-            style={{
-              marginTop: 32,
-              color: 'var(--ivory)',
-              fontSize: lang === 'ur' ? 'clamp(32px, 4.2vw, 58px)' : 'clamp(40px, 5.2vw, 78px)',
+      <div
+        className="wrap"
+        style={{
+          position: 'relative',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '36px 56px',
+        }}
+      >
+        <h2
+          id="cta-h"
+          className="hd rv"
+          style={{
+            color: 'var(--ivory)',
+            fontSize: lang === 'ur' ? 'clamp(30px, 3.6vw, 48px)' : 'clamp(34px, 4vw, 56px)',
+            maxWidth: 640,
+          }}
+        >
+          {t.finalCta.headingBefore}
+          <em style={{ color: 'var(--copper-lt)' }}>{t.finalCta.headingEm}</em>
+          {t.finalCta.headingAfter}
+        </h2>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+          <a
+            className="btn btn-ivory"
+            href="#/signup"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('signup');
             }}
           >
-            {t.finalCta.headingBefore}
-            <em style={{ color: 'var(--copper-lt)' }}>{t.finalCta.headingEm}</em>
-            {t.finalCta.headingAfter}
-          </h2>
-          <p
-            style={{
-              margin: '32px 0 0',
-              maxWidth: 520,
-              fontSize: 18,
-              lineHeight: lang === 'ur' ? 2.1 : 1.7,
-              color: 'rgba(245,240,230,.85)',
+            {t.finalCta.primaryCta}
+            <svg
+              className="arr"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16M14 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a
+            className="btn btn-line-light"
+            href="#how"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('how');
             }}
           >
-            {t.finalCta.lead}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 48 }}>
-            <a className="btn btn-ivory" href="#register">
-              {t.finalCta.primaryCta}
-              <svg
-                className="arr"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16M14 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a className="btn btn-line-light" href="#how">
-              {t.finalCta.secondaryCta}
-            </a>
-          </div>
+            {t.finalCta.secondaryCta}
+          </a>
         </div>
       </div>
     </section>

@@ -1,69 +1,40 @@
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigation } from '../context/NavigationContext';
 
 export function Membership() {
   const { t } = useLanguage();
+  const { navigate, setInfoModal } = useNavigation();
 
   return (
     <section
       id="membership"
       className="sect"
-      style={{ paddingBlock: 136 }}
+      style={{ paddingBlock: 104 }}
       aria-labelledby="mb-h"
     >
       <div className="wrap">
-        <div
-          className="rv"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            gap: 32,
-            flexWrap: 'wrap',
-          }}
-        >
-          <div>
-            <p className="eyebrow">{t.membership.eyebrow}</p>
-            <h2 id="mb-h" className="hd h2" style={{ marginTop: 28 }}>
-              {t.membership.headingBefore}
-              <em>{t.membership.headingEm}</em>
-              {t.membership.headingAfter}
-            </h2>
-          </div>
-          <p
-            style={{
-              margin: 0,
-              maxWidth: 340,
-              fontSize: 13.5,
-              lineHeight: 1.65,
-              color: 'var(--mute-ink)',
-            }}
-          >
-            {t.membership.disclaimer}
+        <div className="rv" style={{ textAlign: 'center' }}>
+          <p className="eyebrow" style={{ justifyContent: 'center' }}>
+            {t.membership.eyebrow}
           </p>
+          <h2 id="mb-h" className="hd h2" style={{ marginTop: 26 }}>
+            {t.membership.headingBefore}
+            <em>{t.membership.headingEm}</em>
+            {t.membership.headingAfter}
+          </h2>
         </div>
 
-        <div className="plans">
+        <div className="plans" style={{ marginTop: 56 }}>
           {t.membership.plans.map((plan) => (
-            <article className={`plan rv${plan.recommended ? ' rec' : ''}`} key={plan.amount}>
+            <article className={`plan rv${plan.recommended ? ' rec' : ''}`} key={plan.id}>
               {plan.tag && <span className="tag">{plan.tag}</span>}
               <h3>{plan.name}</h3>
-              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--mute-ink)' }}>
-                {plan.tagline}
-              </p>
               <div className="price">
                 <span className="cur">{plan.currency}</span>
-                <span className="amt">{plan.amount}</span>
+                <span className="amt tabular-nums">{plan.amount}</span>
                 <span className="per">{plan.period}</span>
               </div>
-              <dl className="specs">
-                {plan.specs.map((spec) => (
-                  <div key={spec.label}>
-                    <dt>{spec.label}</dt>
-                    <dd>{spec.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ul className="feat">
+              <ul className="feat" style={{ marginTop: 8 }}>
                 {plan.features.map((feat) => (
                   <li key={feat}>
                     <svg
@@ -85,7 +56,11 @@ export function Membership() {
               </ul>
               <a
                 className={`btn ${plan.recommended ? 'btn-primary' : 'btn-ghost'}`}
-                href="#register"
+                href="#/signup"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('signup', { plan: plan.id });
+                }}
               >
                 {plan.cta}
               </a>
@@ -93,8 +68,12 @@ export function Membership() {
           ))}
         </div>
 
-        <div style={{ marginTop: 56, textAlign: 'center' }}>
-          <a className="tlink" href="#membership">
+        <div style={{ marginTop: 44, textAlign: 'center' }}>
+          <button
+            type="button"
+            className="tlink"
+            onClick={() => setInfoModal('plans')}
+          >
             {t.membership.viewAll}
             <svg
               className="arr"
@@ -110,7 +89,7 @@ export function Membership() {
             >
               <path d="M4 12h16M14 6l6 6-6 6" />
             </svg>
-          </a>
+          </button>
         </div>
       </div>
     </section>

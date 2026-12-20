@@ -1,26 +1,31 @@
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigation } from '../context/NavigationContext';
 import { ASSETS } from '../data';
 import { PhotoSlot } from './PhotoSlot';
 
 export function FamilyInvolvement() {
   const { t } = useLanguage();
+  const { navigate } = useNavigation();
 
   return (
     <section
       id="family"
       className="sect"
-      style={{ paddingBlock: 136, background: 'var(--soft)' }}
+      style={{
+        background: 'var(--soft)',
+        borderBlock: '1px solid var(--line)',
+        paddingBlock: 104,
+      }}
       aria-labelledby="fam-h"
     >
       <div className="wrap fam-grid">
         <div className="fam-media rv">
           <PhotoSlot
-            src={ASSETS.familyPhoto}
+            src={ASSETS.familyLivingConversation}
             alt={t.family.photoAlt}
-            aspect="4 / 5"
-            position="6% 50%"
-            alignItems="flex-start"
-            padding="28px"
+            aspect="4 / 4.6"
+            position="50% 35%"
+            padding="0"
           />
           <div className="portal" role="group" aria-label={t.family.portalAriaLabel}>
             <div
@@ -28,56 +33,30 @@ export function FamilyInvolvement() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                padding: '18px 22px',
+                padding: '16px 20px',
                 borderBottom: '1px solid var(--line)',
               }}
             >
               <span
                 className="ur-serif"
-                style={{ font: '500 22px/1 var(--serif)', color: 'var(--teal)' }}
+                style={{ font: '500 21px/1 var(--serif)', color: 'var(--teal)' }}
               >
                 {t.family.portalTitle}
               </span>
               <span className="pill">{t.family.samplePill}</span>
             </div>
-            <div style={{ display: 'flex', gap: 8, padding: '16px 22px 0' }}>
-              <span
-                className="ur-inline-text"
-                style={{
-                  font: '600 12px/1 var(--sans)',
-                  padding: '10px 14px',
-                  background: 'var(--teal)',
-                  color: 'var(--ivory)',
-                  borderRadius: 2,
-                }}
-              >
-                {t.family.candidateA}
-              </span>
-              <span
-                className="ur-inline-text"
-                style={{
-                  font: '600 12px/1 var(--sans)',
-                  padding: '10px 14px',
-                  border: '1px solid var(--line-2)',
-                  color: 'var(--mute-ink)',
-                  borderRadius: 2,
-                }}
-              >
-                {t.family.candidateB}
-              </span>
-            </div>
             <div
               style={{
-                padding: '18px 22px 22px',
+                padding: '16px 20px 20px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 14,
+                gap: 12,
               }}
             >
               <div
-                className="ur-inline-text"
+                className="ltr-num"
                 style={{
-                  font: '700 12px/1 var(--sans)',
+                  font: '700 11.5px/1 var(--sans)',
                   letterSpacing: '.08em',
                   color: 'var(--teal)',
                 }}
@@ -93,7 +72,7 @@ export function FamilyInvolvement() {
                   alignItems: 'center',
                 }}
               >
-                <span style={{ color: 'var(--mute-ink)' }}>{t.family.candidateResponseLabel}</span>
+                <span style={{ color: 'var(--mute-ink)' }}>{t.family.candidateLabel}</span>
                 <span
                   style={{
                     display: 'inline-flex',
@@ -110,9 +89,9 @@ export function FamilyInvolvement() {
                       background: 'var(--sage)',
                     }}
                   />
-                  {t.family.candidateResponseStatus}
+                  {t.family.candidateStatus}
                 </span>
-                <span style={{ color: 'var(--mute-ink)' }}>{t.family.familyResponseLabel}</span>
+                <span style={{ color: 'var(--mute-ink)' }}>{t.family.familyLabel}</span>
                 <span
                   style={{
                     display: 'inline-flex',
@@ -129,47 +108,8 @@ export function FamilyInvolvement() {
                       background: 'var(--copper)',
                     }}
                   />
-                  {t.family.familyResponseStatus}
+                  {t.family.familyStatus}
                 </span>
-              </div>
-              <div
-                style={{
-                  paddingTop: 14,
-                  borderTop: '1px solid var(--line)',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  gap: 12,
-                  alignItems: 'center',
-                  fontSize: 13,
-                }}
-              >
-                <span style={{ color: 'var(--mute-ink)' }}>{t.family.meetingLabel}</span>
-                <span style={{ fontWeight: 600 }}>{t.family.meetingStatus}</span>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  gap: 8,
-                  alignItems: 'center',
-                  fontSize: 12.5,
-                  color: 'var(--teal)',
-                  fontWeight: 600,
-                }}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 5h16v11H9l-5 4z" />
-                </svg>
-                {t.family.messageBureau}
               </div>
             </div>
           </div>
@@ -177,26 +117,42 @@ export function FamilyInvolvement() {
 
         <div className="rv">
           <p className="eyebrow">{t.family.eyebrow}</p>
-          <h2 id="fam-h" className="hd h2" style={{ marginTop: 28 }}>
+          <h2 id="fam-h" className="hd h2" style={{ marginTop: 26 }}>
             {t.family.headingBefore}
             <em>{t.family.headingEm}</em>
             {t.family.headingAfter}
           </h2>
-          <p className="lead" style={{ marginTop: 28, maxWidth: 520 }}>
+          <p className="lead" style={{ marginTop: 24, maxWidth: 480 }}>
             {t.family.lead}
           </p>
-          <ul className="flist">
-            {t.family.features.map((f) => (
-              <li key={f.num}>
-                <span className="fnum">{f.num}</span>
-                <div>
-                  <b>{f.title}</b>
-                  <span>{f.desc}</span>
-                </div>
+          <ul className="checks">
+            {t.family.checks.map((item) => (
+              <li key={item}>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                {item}
               </li>
             ))}
           </ul>
-          <a className="btn btn-ghost" href="#family">
+          <a
+            className="btn btn-primary"
+            href="#/signup"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('signup', { accountType: 'family' });
+            }}
+          >
             {t.family.cta}
             <svg
               className="arr"
